@@ -16,6 +16,10 @@
   #
   # 中身:
   #   - IME 用の英数/かな（無変換/変換キー）
+  #   - 英数/かなのタップ/ホールド: タップはそのまま英数/かな、ホールド中は変数 nav_layer を立て、
+  #     hjkl で矢印、m で Enter、u で Backspace、d で前方削除、p で範囲スクリーンショットを
+  #     クリップボードへ（Ctrl+Cmd+Shift+4）。simple_modifications が先に効くので、
+  #     無変換/変換キーにもこのルールが効く
   #   - HHKB（vendor_id 1278 = PFU）だけ左 Command と左 Option を入れ替え
   #   - Keychron K11 Max（vendor_id 13364）を ignore = false で変更対象にする。キーボードと
   #     マウスを兼ねる機器として見えるため、既定では Karabiner の対象外になり、上記のルールが効かない
