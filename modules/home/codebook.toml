@@ -60,6 +60,7 @@ words = [
     "nixos",
     "nixpkgs",
     "nvim",
+    "obd",
     "omarchy",
     "oneshot",
     "osxkeychain",
@@ -79,6 +80,7 @@ words = [
     "shellcheck",
     "sixpad",
     "sshfs",
+    "sso",
     "starship",
     "statusline",
     "stdenv",
@@ -103,6 +105,7 @@ words = [
     "xdg",
     "youtube",
     "yuru",
+    "zettelkasten",
     "zmodload",
     "zstyle",
 ]
