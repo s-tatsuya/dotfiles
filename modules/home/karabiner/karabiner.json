@@ -313,6 +313,30 @@
                                 "type": "basic"
                             }
                         ]
+                    },
+                    {
+                        "description": "左 Option+Space で Spotlight（Cmd+Space）。Option をスペースの隣に置いたので、今までの Cmd+Space と同じ指で押せるようにする",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "spacebar",
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
                     }
                 ]
             },
@@ -320,8 +344,8 @@
                 {
                     "identifiers": {
                         "is_keyboard": true,
-                        "product_id": 34,
-                        "vendor_id": 1278
+                        "product_id": 833,
+                        "vendor_id": 1452
                     },
                     "simple_modifications": [
                         {
@@ -350,34 +374,7 @@
                         "product_id": 21,
                         "vendor_id": 1278
                     },
-                    "ignore": false,
-                    "simple_modifications": [
-                        {
-                            "from": { "key_code": "left_command" },
-                            "to": [{ "key_code": "left_option" }]
-                        },
-                        {
-                            "from": { "key_code": "left_option" },
-                            "to": [{ "key_code": "left_command" }]
-                        }
-                    ]
-                },
-                {
-                    "identifiers": {
-                        "is_keyboard": true,
-                        "product_id": 21,
-                        "vendor_id": 1278
-                    },
-                    "simple_modifications": [
-                        {
-                            "from": { "key_code": "left_command" },
-                            "to": [{ "key_code": "left_option" }]
-                        },
-                        {
-                            "from": { "key_code": "left_option" },
-                            "to": [{ "key_code": "left_command" }]
-                        }
-                    ]
+                    "ignore": false
                 }
             ],
             "name": "Default profile",
