@@ -26,6 +26,8 @@
       # Chrome は自分で自動更新する（cask も auto_updates）ので、onActivation.upgrade の
       # brew upgrade では触られず、Chrome 自身の更新に任せる形になる。
       "google-chrome"
+      # USB/SD への OS イメージ書き込み。nixpkgs の etcher は macOS 向けがないので cask で入れる。
+      "balenaetcher"
     ];
 
     # Mac App Store 製アプリを入れたい場合(任意):
