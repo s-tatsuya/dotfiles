@@ -31,6 +31,8 @@
       # メッシュ VPN。nixpkgs/services.tailscale は GUI なしのデーモンだけなので、
       # メニューバーアプリ付きの cask で入れる。ログインは初回に手動で行う。
       "tailscale-app"
+      # VNC ビューア。旧名 tigervnc-viewer は tigervnc に改名済み。
+      "tigervnc"
     ];
 
     # Mac App Store 製アプリを入れたい場合(任意):
