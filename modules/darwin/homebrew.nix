@@ -33,6 +33,8 @@
       "tailscale-app"
       # VNC ビューア。旧名 tigervnc-viewer は tigervnc に改名済み。
       "tigervnc"
+      # RealVNC Viewer。旧名 vnc-viewer は realvnc-connect-viewer に改名済み。
+      "realvnc-connect-viewer"
     ];
 
     # Mac App Store 製アプリを入れたい場合(任意):
