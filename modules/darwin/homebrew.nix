@@ -28,6 +28,9 @@
       "google-chrome"
       # USB/SD への OS イメージ書き込み。nixpkgs の etcher は macOS 向けがないので cask で入れる。
       "balenaetcher"
+      # メッシュ VPN。nixpkgs/services.tailscale は GUI なしのデーモンだけなので、
+      # メニューバーアプリ付きの cask で入れる。ログインは初回に手動で行う。
+      "tailscale-app"
     ];
 
     # Mac App Store 製アプリを入れたい場合(任意):
