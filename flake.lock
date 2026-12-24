@@ -89,6 +89,22 @@
         "type": "github"
       }
     },
+    "homebrew-glzr": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789307458,
+        "narHash": "sha256-8d1pNKO9/doydXggl+Z2wtErUIr0rJL4BnNV+wAI2Fs=",
+        "owner": "glzr-io",
+        "repo": "homebrew-tap",
+        "rev": "aaf232d86612a32818fbdda5eafeb79b7a02d311",
+        "type": "github"
+      },
+      "original": {
+        "owner": "glzr-io",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -182,6 +198,7 @@
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "homebrew-glzr": "homebrew-glzr",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_2",

@@ -34,9 +34,14 @@
       url = "github:homebrew/homebrew-cask";
       flake = false;
     };
+    # GlazeWM 公式の tap。GlazeWM は homebrew-cask にも nixpkgs にもない。
+    homebrew-glzr = {
+      url = "github:glzr-io/homebrew-tap";
+      flake = false;
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixpkgs-linux, nix-darwin, home-manager, herdr, nix-homebrew, homebrew-core, homebrew-cask }:
+  outputs = inputs@{ self, nixpkgs, nixpkgs-linux, nix-darwin, home-manager, herdr, nix-homebrew, homebrew-core, homebrew-cask, homebrew-glzr }:
   let
     username = "s-tatsuya";
 
@@ -71,6 +76,7 @@
             taps = {
               "homebrew/homebrew-core" = homebrew-core;
               "homebrew/homebrew-cask" = homebrew-cask;
+              "glzr-io/homebrew-tap" = homebrew-glzr;
             };
             mutableTaps = false;
           };
