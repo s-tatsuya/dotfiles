@@ -49,20 +49,19 @@ Windows 機の設定とキーを揃えてあり、あちらの `win` がこち�
 |---|---|
 | 左 `alt+space` | Spotlight（Karabiner） |
 | `alt+enter` | Wave |
-| `alt+shift+enter` / `alt+shift+b` | Chrome |
-| `alt+shift+cmd+b` | Chrome（シークレット） |
+| `alt+shift+enter` / `alt+shift+b` | Safari |
 | `alt+shift+f` | Finder |
 | `alt+shift+n` | エディタ（Zed） |
+| `alt+shift+e` | メール |
+| `alt+shift+c` | カレンダー |
 | `alt+shift+a` | Claude |
 | `alt+shift+q` | 電卓 |
 | `alt+shift+t` | アクティビティモニタ |
 
-### Web アプリ
+### Web アプリ（Safari で開く）
 
 | キー | 動作 |
 |---|---|
-| `alt+shift+e` | Gmail |
-| `alt+shift+c` | Google カレンダー |
 | `alt+shift+g` | Slack（Web 版） |
 | `alt+shift+cmd+a` | Grok |
 | `alt+shift+y` | YouTube |

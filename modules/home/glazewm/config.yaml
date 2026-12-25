@@ -349,10 +349,8 @@ keybindings:
   # アプリは -b（bundle ID）で指定する。
   - commands: ['shell-exec open -a Wave']
     bindings: ['alt+enter']
-  - commands: ['shell-exec open -b com.google.Chrome']
+  - commands: ['shell-exec open -a Safari']
     bindings: ['alt+shift+enter', 'alt+shift+b']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --incognito']
-    bindings: ['alt+shift+cmd+b']
   - commands: ['shell-exec open -a Finder']
     bindings: ['alt+shift+f']
   - commands: ['shell-exec open -a Zed']
@@ -364,31 +362,31 @@ keybindings:
   - commands: ['shell-exec open -b com.apple.ActivityMonitor']
     bindings: ['alt+shift+t']
 
-  # Web アプリ。Chrome のアプリウィンドウ（タブやアドレスバーなし）で開く。起動中の Chrome に --args を
-  # 渡すには open -n が要る（新しいプロセスが既存の Chrome に引き継いで終わる）。
-  # Gmail / カレンダー / Slack（Mac にはアプリを入れていないので Web 版）/ Grok / YouTube / WhatsApp /
-  # Google メッセージ / フォト / マップ / X / X の投稿。
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://mail.google.com/']
+  # メールとカレンダーは macOS 標準アプリ、ほかの Web アプリは Safari で開く。
+  # Slack（Mac にはアプリを入れていないので Web 版）/ Grok / YouTube / WhatsApp / Google メッセージ /
+  # フォト / マップ / X / X の投稿。Omarchy の SUPER+SHIFT+ALT+B（プライベートウィンドウ）は、Safari を
+  # コマンドから開く手段がないので割り当てない（Safari で Cmd+Shift+N）。
+  - commands: ['shell-exec open -a Mail']
     bindings: ['alt+shift+e']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://calendar.google.com/']
+  - commands: ['shell-exec open -a Calendar']
     bindings: ['alt+shift+c']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://app.slack.com/client']
+  - commands: ['shell-exec open -a Safari https://app.slack.com/client']
     bindings: ['alt+shift+g']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://grok.com']
+  - commands: ['shell-exec open -a Safari https://grok.com']
     bindings: ['alt+shift+cmd+a']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://youtube.com/']
+  - commands: ['shell-exec open -a Safari https://youtube.com/']
     bindings: ['alt+shift+y']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://web.whatsapp.com/']
+  - commands: ['shell-exec open -a Safari https://web.whatsapp.com/']
     bindings: ['alt+shift+cmd+g']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://messages.google.com/web/conversations']
+  - commands: ['shell-exec open -a Safari https://messages.google.com/web/conversations']
     bindings: ['alt+shift+ctrl+g']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://photos.google.com/']
+  - commands: ['shell-exec open -a Safari https://photos.google.com/']
     bindings: ['alt+shift+p']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://maps.google.com/']
+  - commands: ['shell-exec open -a Safari https://maps.google.com/']
     bindings: ['alt+shift+s']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://x.com/']
+  - commands: ['shell-exec open -a Safari https://x.com/']
     bindings: ['alt+shift+x']
-  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://x.com/compose/post']
+  - commands: ['shell-exec open -a Safari https://x.com/compose/post']
     bindings: ['alt+shift+cmd+x']
 
   # キー一覧（SUPER+K）。@configDir@ は glazewm.nix が実際のパスに置き換える（~ は展開されないため）。
