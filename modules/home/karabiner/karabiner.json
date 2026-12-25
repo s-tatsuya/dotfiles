@@ -337,6 +337,42 @@
                                 "type": "basic"
                             }
                         ]
+                    },
+                    {
+                        "description": "GlazeWM（Omarchy 風キー）: Option+Ctrl+L で画面ロック（Ctrl+Cmd+Q）、Option+Ctrl+C で範囲スクリーンショットをクリップボードへ（Ctrl+Cmd+Shift+4）",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": ["option", "control"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "q",
+                                        "modifiers": ["left_control", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": {
+                                        "mandatory": ["option", "control"],
+                                        "optional": ["command"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "4",
+                                        "modifiers": ["left_control", "left_command", "left_shift"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
                     }
                 ]
             },

@@ -1,15 +1,18 @@
 # GlazeWM の設定（modules/home/glazewm.nix が ~/.glzr/glazewm/config.yaml に置く）。
 # 公式の sample-config.yaml（v3.10.1）を土台に、キーと挙動を Omarchy（Hyprland）に合わせている。
 # 元ネタは basecamp/omarchy の default/hypr/{bindings/tiling,bindings/applications,looknfeel,input}.lua。
+# キーは Windows 機の GlazeWM 設定とも揃えてある（Windows 側の win がこちらの cmd）。
+# 一覧は同じフォルダの keybindings.md（alt+k で開く）。キーを変えたら一覧も直すこと。
 #
 # 修飾キーの対応:
 #   SUPER → Option（alt） / ALT → Cmd（cmd） / CTRL・SHIFT はそのまま
 #   SUPER を Cmd にすると Cmd+W/T/F/S や Cmd+数字などアプリ側の基本操作を全部奪うので Option にする。
-#   SUPER+SPACE（ランチャー）は Karabiner の 左 Option+Space → Spotlight が担当する。
+#
+# Karabiner（modules/home/karabiner/karabiner.json）が担当するキー。GlazeWM に届く前に変換される:
+#   左 alt+space → Spotlight / alt+ctrl+l → 画面ロック / alt+ctrl+c → 範囲スクリーンショット
 #
 # GlazeWM に機能がなく再現していないもの: グループ化、レイアウト切り替え、scratchpad のトグル、
 # ピン留め（最前面表示は Windows 専用）、SUPER+ドラッグでの移動・リサイズ、枠線の色（Windows 専用）、
-# 最小化（v3.10.1 の macOS 版は未実装なので Cmd+M を使う）、
 # dwindle の自動分割（新しいウィンドウの分割方向は alt+j で手動で切り替える）。
 #
 # Wave / Ghostty 上の Helix の Alt 系キーのうち、ここで割り当てたものは GlazeWM が先に取る。
@@ -156,7 +159,20 @@ window_rules:
       # Ignores picture-in-picture windows for browsers.
       - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
 
-binding_modes: []
+binding_modes:
+  # 矢印か HJKL でリサイズするモード。escape / enter で抜ける。
+  - name: 'resize'
+    keybindings:
+      - commands: ['resize --width -2%']
+        bindings: ['h', 'left']
+      - commands: ['resize --width +2%']
+        bindings: ['l', 'right']
+      - commands: ['resize --height +2%']
+        bindings: ['k', 'up']
+      - commands: ['resize --height -2%']
+        bindings: ['j', 'down']
+      - commands: ['wm-disable-binding-mode --name resize']
+        bindings: ['escape', 'enter']
 
 keybindings:
   # ウィンドウを閉じる（SUPER+W / SUPER+Q）。
@@ -168,11 +184,22 @@ keybindings:
   - commands: ['toggle-tiling-direction']
     bindings: ['alt+j']
 
-  # フローティング/タイルの切り替え（SUPER+T）と全画面（SUPER+F）。
-  - commands: ['toggle-floating --centered']
+  # タイルの切り替え（SUPER+T）。タイル以外なら必ずタイルに戻る（toggle-floating だと全画面と
+  # フローティングを行き来することがある）。
+  - commands: ['toggle-tiling']
     bindings: ['alt+t']
+
+  # フローティングで浮かせる（SUPER+O）。macOS では最前面には固定されない。
+  - commands: ['toggle-floating --centered']
+    bindings: ['alt+o']
+
+  # 全画面（SUPER+F）。SUPER+ALT+F の最大化は macOS 版では全画面と区別がないので同じ動作にする。
   - commands: ['toggle-fullscreen']
-    bindings: ['alt+f']
+    bindings: ['alt+f', 'alt+cmd+f']
+
+  # 最小化（SUPER+M）。戻すときは Dock から。
+  - commands: ['toggle-minimized']
+    bindings: ['alt+m']
 
   # フォーカス移動（SUPER+矢印）。英数/かなホールド + hjkl の矢印（Karabiner）でも押せる。
   - commands: ['focus --direction left']
@@ -262,10 +289,11 @@ keybindings:
 
   # 同じモニターの次/前のワークスペース（SUPER+TAB / SUPER+SHIFT+TAB）と、直前のワークスペース
   # （SUPER+CTRL+TAB）。ALT+TAB は macOS 標準の Cmd+Tab に任せる。
+  # alt+s / alt+a は Windows 機と揃えた別名（あちらは alt+tab を OS に譲っている）。
   - commands: ['focus --next-active-workspace-on-monitor']
-    bindings: ['alt+tab']
+    bindings: ['alt+tab', 'alt+s']
   - commands: ['focus --prev-active-workspace-on-monitor']
-    bindings: ['alt+shift+tab']
+    bindings: ['alt+shift+tab', 'alt+a']
   - commands: ['focus --recent-workspace']
     bindings: ['alt+ctrl+tab']
 
@@ -317,23 +345,84 @@ keybindings:
   - commands: ['resize --height +300px']
     bindings: ['alt+ctrl+shift+oem_plus']
 
-  # アプリ。起動済みなら前面に出すだけ。引数は空白で分割されるので、名前に空白のあるアプリは -b で指定する。
-  # ターミナル（SUPER+RETURN）/ ブラウザ（SUPER+SHIFT+RETURN・B）/ ファイル（SUPER+SHIFT+F）/
-  # エディタ（SUPER+SHIFT+N）/ 電卓（SUPER+SHIFT+Q）。
+  # アプリ。起動済みなら前面に出すだけ。引数は空白で分割され引用符も効かないので、名前に空白のある
+  # アプリは -b（bundle ID）で指定する。
   - commands: ['shell-exec open -a Wave']
     bindings: ['alt+enter']
-  - commands: ['shell-exec open -a Safari']
+  - commands: ['shell-exec open -b com.google.Chrome']
     bindings: ['alt+shift+enter', 'alt+shift+b']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --incognito']
+    bindings: ['alt+shift+cmd+b']
   - commands: ['shell-exec open -a Finder']
     bindings: ['alt+shift+f']
-  - commands: ['shell-exec open -b com.microsoft.VSCode']
+  - commands: ['shell-exec open -a Zed']
     bindings: ['alt+shift+n']
+  - commands: ['shell-exec open -a Claude']
+    bindings: ['alt+shift+a']
   - commands: ['shell-exec open -a Calculator']
     bindings: ['alt+shift+q']
+  - commands: ['shell-exec open -b com.apple.ActivityMonitor']
+    bindings: ['alt+shift+t']
 
-  # ここから Omarchy にない GlazeWM 自体の操作。設定の再読み込みと、管理の一時停止/再開。
-  # 終了はメニューバーのアイコンから行う。
+  # Web アプリ。Chrome のアプリウィンドウ（タブやアドレスバーなし）で開く。起動中の Chrome に --args を
+  # 渡すには open -n が要る（新しいプロセスが既存の Chrome に引き継いで終わる）。
+  # Gmail / カレンダー / Slack（Mac にはアプリを入れていないので Web 版）/ Grok / YouTube / WhatsApp /
+  # Google メッセージ / フォト / マップ / X / X の投稿。
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://mail.google.com/']
+    bindings: ['alt+shift+e']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://calendar.google.com/']
+    bindings: ['alt+shift+c']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://app.slack.com/client']
+    bindings: ['alt+shift+g']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://grok.com']
+    bindings: ['alt+shift+cmd+a']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://youtube.com/']
+    bindings: ['alt+shift+y']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://web.whatsapp.com/']
+    bindings: ['alt+shift+cmd+g']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://messages.google.com/web/conversations']
+    bindings: ['alt+shift+ctrl+g']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://photos.google.com/']
+    bindings: ['alt+shift+p']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://maps.google.com/']
+    bindings: ['alt+shift+s']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://x.com/']
+    bindings: ['alt+shift+x']
+  - commands: ['shell-exec open -n -b com.google.Chrome --args --app=https://x.com/compose/post']
+    bindings: ['alt+shift+cmd+x']
+
+  # キー一覧（SUPER+K）。@configDir@ は glazewm.nix が実際のパスに置き換える（~ は展開されないため）。
+  - commands: ['shell-exec open -a Zed @configDir@/keybindings.md']
+    bindings: ['alt+k']
+
+  # システム設定: サウンド / Bluetooth / ディスプレイ / ネットワーク / バッテリー / 壁紙 / 外観。
+  # Omarchy の背景切り替えは SUPER+CTRL+SPACE でも開くが、macOS の入力ソース切り替えと重なるので外す。
+  - commands: ['shell-exec open x-apple.systempreferences:com.apple.Sound-Settings.extension']
+    bindings: ['alt+ctrl+a']
+  - commands: ['shell-exec open x-apple.systempreferences:com.apple.BluetoothSettings']
+    bindings: ['alt+ctrl+b']
+  - commands: ['shell-exec open x-apple.systempreferences:com.apple.Displays-Settings.extension']
+    bindings: ['alt+ctrl+d']
+  - commands: ['shell-exec open x-apple.systempreferences:com.apple.Network-Settings.extension']
+    bindings: ['alt+ctrl+n']
+  - commands: ['shell-exec open x-apple.systempreferences:com.apple.Battery-Settings.extension']
+    bindings: ['alt+ctrl+p']
+  - commands: ['shell-exec open x-apple.systempreferences:com.apple.Wallpaper-Settings.extension']
+    bindings: ['alt+ctrl+w']
+  - commands: ['shell-exec open x-apple.systempreferences:com.apple.Appearance-Settings.extension']
+    bindings: ['alt+ctrl+t', 'alt+shift+ctrl+space']
+
+  # ここから Omarchy にない GlazeWM 自体の操作。タイル → フローティング → 全画面のフォーカス巡回、
+  # リサイズモード、設定の再読み込み、再描画、管理の一時停止/再開、終了。
+  - commands: ['wm-cycle-focus']
+    bindings: ['alt+d']
+  - commands: ['wm-enable-binding-mode --name resize']
+    bindings: ['alt+r']
   - commands: ['wm-reload-config']
     bindings: ['alt+shift+r']
+  - commands: ['wm-redraw']
+    bindings: ['alt+shift+w']
   - commands: ['wm-toggle-pause']
-    bindings: ['alt+ctrl+shift+p']
+    bindings: ['alt+shift+ctrl+p']
+  - commands: ['wm-exit']
+    bindings: ['alt+shift+ctrl+e']

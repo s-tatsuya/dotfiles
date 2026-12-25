@@ -25,6 +25,8 @@
   #     左 Option を入れ替える。HHKB（vendor_id 1278 = PFU）は Windows モードで使っていて、
   #     もともと ◇ = Command、Alt = Option の並びなので入れ替えない
   #   - 左 Option+Space で Spotlight（Cmd+Space）。入れ替える前の Cmd+Space と同じ指で押せる
+  #   - Option+Ctrl+L で画面ロック、Option+Ctrl+C で範囲スクリーンショット。GlazeWM の Omarchy 風キーの
+  #     うち、GlazeWM からは実行できないものを macOS 標準のショートカットに変換する
   #   - Keychron K11 Max（vendor_id 13364）を ignore = false で変更対象にする。キーボードと
   #     マウスを兼ねる機器として見えるため、既定では Karabiner の対象外になり、上記のルールが効かない
   #   - Wave の中だけで効くブロック操作（Ctrl+Shift+Z で最大化、Ctrl+Shift+X で閉じる。

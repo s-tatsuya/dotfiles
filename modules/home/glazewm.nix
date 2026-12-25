@@ -16,7 +16,11 @@
   #   - GlazeWM を一度起動済みで ~/.glzr/glazewm/config.yaml が実ファイルとして残っていると、
   #     home-manager は上書きせず switch が止まるので、どかしてから switch する
   config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-    home.file.".glzr/glazewm/config.yaml".source = ./glazewm/config.yaml;
+    # shell-exec は ~ も環境変数も展開しないので、キー一覧のパスはビルド時に埋め込む。
+    home.file.".glzr/glazewm/config.yaml".source = pkgs.replaceVars ./glazewm/config.yaml {
+      configDir = "${config.home.homeDirectory}/.glzr/glazewm";
+    };
+    home.file.".glzr/glazewm/keybindings.md".source = ./glazewm/keybindings.md;
 
     # ログイン時に起動する。バイナリを直接叩くとアクセシビリティの許可が GlazeWM.app ではなく
     # 起動元に紐づいて効かないことがあるので、open -a で LaunchServices 経由で .app として開く。
