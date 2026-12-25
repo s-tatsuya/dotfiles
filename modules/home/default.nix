@@ -19,6 +19,7 @@
     ./waveterm.nix
     ./karabiner.nix
     ./glazewm.nix
+    ./marktext.nix
     ./herdr.nix
 
     # macOS 専用（colima + docker CLI）。中身は isDarwin で閉じてあるので

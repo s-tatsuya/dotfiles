@@ -390,7 +390,8 @@ keybindings:
     bindings: ['alt+shift+cmd+x']
 
   # キー一覧（SUPER+K）。@configDir@ は glazewm.nix が実際のパスに置き換える（~ は展開されないため）。
-  - commands: ['shell-exec open -a Zed @configDir@/keybindings.md']
+  # MarkText は modules/home/marktext.nix で入れている。
+  - commands: ['shell-exec open -a MarkText @configDir@/keybindings.md']
     bindings: ['alt+k']
 
   # システム設定: サウンド / Bluetooth / ディスプレイ / ネットワーク / バッテリー / 壁紙 / 外観。

@@ -76,7 +76,7 @@ Windows 機の設定とキーを揃えてあり、あちらの `win` がこち�
 
 | キー | 動作 |
 |---|---|
-| `alt+k` | この一覧を開く |
+| `alt+k` | この一覧を開く（MarkText） |
 | `alt+ctrl+c` / `alt+ctrl+cmd+c` | 範囲スクリーンショットをクリップボードへ（Karabiner） |
 | `alt+ctrl+l` | 画面ロック（Karabiner） |
 | `alt+ctrl+a` | サウンドの設定 |
