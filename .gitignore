@@ -1,3 +1,6 @@
 # `darwin-rebuild build` / `nix build` が作るビルド結果へのシンボリックリンク
 result
 result-*
+
+# Claude Code が並行作業用に作る git worktree
+.claude/worktrees/
