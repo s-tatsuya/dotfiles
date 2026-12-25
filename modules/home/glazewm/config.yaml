@@ -1,11 +1,18 @@
 # GlazeWM の設定（modules/home/glazewm.nix が ~/.glzr/glazewm/config.yaml に置く）。
-# 公式の sample-config.yaml（v3.10.1）を元に、macOS 向けに次を変えている:
-#   - Zebar は入れていないので startup/shutdown_commands を空にし、上の gap を詰める
-#   - hide_method を macOS で実際に使われる place_in_corner にする
-#   - Windows 専用アプリ（PowerToys、Office など）の window_rules を消す
-#   - alt+enter で開くターミナルを Wave にする
-# キーは標準どおり Option（alt）のまま。Wave 上の Helix の Alt 系キーのうち、
-# ここで割り当てたもの（alt+h/j/k/l/i/o/p/u/s/d など）は GlazeWM が先に取る。
+# 公式の sample-config.yaml（v3.10.1）を土台に、キーと挙動を Omarchy（Hyprland）に合わせている。
+# 元ネタは basecamp/omarchy の default/hypr/{bindings/tiling,bindings/applications,looknfeel,input}.lua。
+#
+# 修飾キーの対応:
+#   SUPER → Option（alt） / ALT → Cmd（cmd） / CTRL・SHIFT はそのまま
+#   SUPER を Cmd にすると Cmd+W/T/F/S や Cmd+数字などアプリ側の基本操作を全部奪うので Option にする。
+#   SUPER+SPACE（ランチャー）は Karabiner の 左 Option+Space → Spotlight が担当する。
+#
+# GlazeWM に機能がなく再現していないもの: グループ化、レイアウト切り替え、scratchpad のトグル、
+# ピン留め（最前面表示は Windows 専用）、SUPER+ドラッグでの移動・リサイズ、枠線の色（Windows 専用）、
+# 最小化（v3.10.1 の macOS 版は未実装なので Cmd+M を使う）、
+# dwindle の自動分割（新しいウィンドウの分割方向は alt+j で手動で切り替える）。
+#
+# Wave / Ghostty 上の Helix の Alt 系キーのうち、ここで割り当てたものは GlazeWM が先に取る。
 # 変更は switch 後に alt+shift+r で読み直す。
 general:
   # Commands to run when the WM has started. This is useful for running a
@@ -19,7 +26,8 @@ general:
   config_reload_commands: []
 
   # Whether to automatically focus windows underneath the cursor.
-  focus_follows_cursor: false
+  # Hyprland の follow_mouse = 1 相当。
+  focus_follows_cursor: true
 
   # Whether to switch back and forth between the previously focused
   # workspace when focusing the current workspace.
@@ -32,7 +40,8 @@ general:
     # Trigger for cursor jump:
     # - 'monitor_focus': Jump when focus changes between monitors.
     # - 'window_focus': Jump when focus changes between windows.
-    trigger: 'monitor_focus'
+    # Hyprland はキーでフォーカスを移すとカーソルも付いてくる。
+    trigger: 'window_focus'
 
   # How windows should be hidden when switching workspaces.
   # - 'cloak': (Windows-only) Recommended option for Windows.
@@ -49,17 +58,19 @@ general:
 
 gaps:
   # Whether to scale the gaps with the DPI of the monitor.
-  scale_with_dpi: true
+  # macOS の座標はもともとポイント単位なので、true だと Retina で 2 倍に広がる。
+  scale_with_dpi: false
 
   # Gap between adjacent windows.
-  inner_gap: '20px'
+  # Omarchy の gaps_in = 5 はウィンドウごとの余白なので、隣り合うと 10 になる。
+  inner_gap: '10px'
 
   # Gap between windows and the screen edge.
   outer_gap:
-    top: '20px'
-    right: '20px'
-    bottom: '20px'
-    left: '20px'
+    top: '10px'
+    right: '10px'
+    bottom: '10px'
+    left: '10px'
 
 window_effects:
   # Visual effects to apply to the focused window.
@@ -137,6 +148,7 @@ workspaces:
   - name: '7'
   - name: '8'
   - name: '9'
+  - name: '10'
 
 window_rules:
   - commands: ['ignore']
@@ -144,121 +156,45 @@ window_rules:
       # Ignores picture-in-picture windows for browsers.
       - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
 
-binding_modes:
-  # When enabled, the focused window can be resized via arrow keys or HJKL.
-  - name: 'resize'
-    keybindings:
-      - commands: ['resize --width -2%']
-        bindings: ['h', 'left']
-      - commands: ['resize --width +2%']
-        bindings: ['l', 'right']
-      - commands: ['resize --height +2%']
-        bindings: ['k', 'up']
-      - commands: ['resize --height -2%']
-        bindings: ['j', 'down']
-      # Press escape/enter/alt+r to return to default keybindings.
-      - commands: ['wm-disable-binding-mode --name resize']
-        bindings: ['escape', 'enter', 'alt+r']
+binding_modes: []
 
 keybindings:
-  # Shift focus in a given direction.
-  - commands: ['focus --direction left']
-    bindings: ['alt+h', 'alt+left']
-  - commands: ['focus --direction right']
-    bindings: ['alt+l', 'alt+right']
-  - commands: ['focus --direction up']
-    bindings: ['alt+k', 'alt+up']
-  - commands: ['focus --direction down']
-    bindings: ['alt+j', 'alt+down']
+  # ウィンドウを閉じる（SUPER+W / SUPER+Q）。
+  - commands: ['close']
+    bindings: ['alt+w', 'alt+q']
 
-  # Move focused window in a given direction.
-  - commands: ['move --direction left']
-    bindings: ['alt+shift+h', 'alt+shift+left']
-  - commands: ['move --direction right']
-    bindings: ['alt+shift+l', 'alt+shift+right']
-  - commands: ['move --direction up']
-    bindings: ['alt+shift+k', 'alt+shift+up']
-  - commands: ['move --direction down']
-    bindings: ['alt+shift+j', 'alt+shift+down']
-
-  # Resize focused window by a percentage or pixel amount.
-  - commands: ['resize --width -2%']
-    bindings: ['alt+u']
-  - commands: ['resize --width +2%']
-    bindings: ['alt+p']
-  - commands: ['resize --height +2%']
-    bindings: ['alt+o']
-  - commands: ['resize --height -2%']
-    bindings: ['alt+i']
-
-  # As an alternative to the resize keybindings above, resize mode enables
-  # resizing via arrow keys or HJKL. The binding mode is defined above with
-  # the name 'resize'.
-  - commands: ['wm-enable-binding-mode --name resize']
-    bindings: ['alt+r']
-
-  # Disables window management and all other keybindings until alt+shift+p
-  # is pressed again.
-  - commands: ['wm-toggle-pause']
-    bindings: ['alt+shift+p']
-
-  # Change tiling direction. This determines where new tiling windows will
-  # be inserted.
+  # 分割方向の切り替え（SUPER+J）。Hyprland は今ある分割を回すが、GlazeWM は次に開く・動かす
+  # ウィンドウの分割方向が変わる。
   - commands: ['toggle-tiling-direction']
-    bindings: ['alt+v']
+    bindings: ['alt+j']
 
-  # Change focus from tiling windows -> floating -> fullscreen.
-  # 左 Option+Space は Karabiner が Spotlight（Cmd+Space）に変えるので、ここに届くのは右 Option だけ。
-  - commands: ['wm-cycle-focus']
-    bindings: ['alt+space']
-
-  # Change the focused window to be floating.
+  # フローティング/タイルの切り替え（SUPER+T）と全画面（SUPER+F）。
   - commands: ['toggle-floating --centered']
-    bindings: ['alt+shift+space']
-
-  # Change the focused window to be tiling.
-  - commands: ['toggle-tiling']
     bindings: ['alt+t']
-
-  # Change the focused window to be fullscreen.
   - commands: ['toggle-fullscreen']
     bindings: ['alt+f']
 
-  # Minimize focused window.
-  - commands: ['toggle-minimized']
-    bindings: ['alt+m']
+  # フォーカス移動（SUPER+矢印）。英数/かなホールド + hjkl の矢印（Karabiner）でも押せる。
+  - commands: ['focus --direction left']
+    bindings: ['alt+left']
+  - commands: ['focus --direction right']
+    bindings: ['alt+right']
+  - commands: ['focus --direction up']
+    bindings: ['alt+up']
+  - commands: ['focus --direction down']
+    bindings: ['alt+down']
 
-  # Close focused window.
-  - commands: ['close']
-    bindings: ['alt+shift+q']
+  # ウィンドウの入れ替え（SUPER+SHIFT+矢印）。
+  - commands: ['move --direction left']
+    bindings: ['alt+shift+left']
+  - commands: ['move --direction right']
+    bindings: ['alt+shift+right']
+  - commands: ['move --direction up']
+    bindings: ['alt+shift+up']
+  - commands: ['move --direction down']
+    bindings: ['alt+shift+down']
 
-  # Kill GlazeWM process safely.
-  - commands: ['wm-exit']
-    bindings: ['alt+shift+e']
-
-  # Re-evaluate configuration file.
-  - commands: ['wm-reload-config']
-    bindings: ['alt+shift+r']
-
-  # Redraw all windows.
-  - commands: ['wm-redraw']
-    bindings: ['alt+shift+w']
-
-  # Wave を前面に出す（起動していなければ起動する）。
-  - commands: ['shell-exec open -a Wave']
-    bindings: ['alt+enter']
-
-  # Focus the next/previous active workspace defined in `workspaces` config.
-  - commands: ['focus --next-active-workspace']
-    bindings: ['alt+s']
-  - commands: ['focus --prev-active-workspace']
-    bindings: ['alt+a']
-
-  # Focus the workspace that last had focus.
-  - commands: ['focus --recent-workspace']
-    bindings: ['alt+d']
-
-  # Change focus to a workspace defined in `workspaces` config.
+  # ワークスペースへ移動（SUPER+数字）。
   - commands: ['focus --workspace 1']
     bindings: ['alt+1']
   - commands: ['focus --workspace 2']
@@ -277,19 +213,10 @@ keybindings:
     bindings: ['alt+8']
   - commands: ['focus --workspace 9']
     bindings: ['alt+9']
+  - commands: ['focus --workspace 10']
+    bindings: ['alt+0']
 
-  # Move the focused window's parent workspace to a monitor in a given
-  # direction.
-  - commands: ['move-workspace --direction left']
-    bindings: ['alt+shift+a']
-  - commands: ['move-workspace --direction right']
-    bindings: ['alt+shift+f']
-  - commands: ['move-workspace --direction up']
-    bindings: ['alt+shift+d']
-  - commands: ['move-workspace --direction down']
-    bindings: ['alt+shift+s']
-
-  # Move focused window to a workspace defined in `workspaces` config.
+  # ウィンドウを送って付いていく（SUPER+SHIFT+数字）。
   - commands: ['move --workspace 1', 'focus --workspace 1']
     bindings: ['alt+shift+1']
   - commands: ['move --workspace 2', 'focus --workspace 2']
@@ -308,3 +235,105 @@ keybindings:
     bindings: ['alt+shift+8']
   - commands: ['move --workspace 9', 'focus --workspace 9']
     bindings: ['alt+shift+9']
+  - commands: ['move --workspace 10', 'focus --workspace 10']
+    bindings: ['alt+shift+0']
+
+  # ウィンドウだけ送って今の場所に留まる（SUPER+SHIFT+ALT+数字）。
+  - commands: ['move --workspace 1']
+    bindings: ['alt+shift+cmd+1']
+  - commands: ['move --workspace 2']
+    bindings: ['alt+shift+cmd+2']
+  - commands: ['move --workspace 3']
+    bindings: ['alt+shift+cmd+3']
+  - commands: ['move --workspace 4']
+    bindings: ['alt+shift+cmd+4']
+  - commands: ['move --workspace 5']
+    bindings: ['alt+shift+cmd+5']
+  - commands: ['move --workspace 6']
+    bindings: ['alt+shift+cmd+6']
+  - commands: ['move --workspace 7']
+    bindings: ['alt+shift+cmd+7']
+  - commands: ['move --workspace 8']
+    bindings: ['alt+shift+cmd+8']
+  - commands: ['move --workspace 9']
+    bindings: ['alt+shift+cmd+9']
+  - commands: ['move --workspace 10']
+    bindings: ['alt+shift+cmd+0']
+
+  # 同じモニターの次/前のワークスペース（SUPER+TAB / SUPER+SHIFT+TAB）と、直前のワークスペース
+  # （SUPER+CTRL+TAB）。ALT+TAB は macOS 標準の Cmd+Tab に任せる。
+  - commands: ['focus --next-active-workspace-on-monitor']
+    bindings: ['alt+tab']
+  - commands: ['focus --prev-active-workspace-on-monitor']
+    bindings: ['alt+shift+tab']
+  - commands: ['focus --recent-workspace']
+    bindings: ['alt+ctrl+tab']
+
+  # ワークスペースごと隣のモニターへ（SUPER+SHIFT+ALT+矢印）。
+  - commands: ['move-workspace --direction left']
+    bindings: ['alt+shift+cmd+left']
+  - commands: ['move-workspace --direction right']
+    bindings: ['alt+shift+cmd+right']
+  - commands: ['move-workspace --direction up']
+    bindings: ['alt+shift+cmd+up']
+  - commands: ['move-workspace --direction down']
+    bindings: ['alt+shift+cmd+down']
+
+  # ウィンドウを隣のモニターへ（SUPER+SHIFT+CTRL+矢印）。
+  - commands: ['move --workspace-in-direction left', 'focus --workspace-in-direction left']
+    bindings: ['alt+shift+ctrl+left']
+  - commands: ['move --workspace-in-direction right', 'focus --workspace-in-direction right']
+    bindings: ['alt+shift+ctrl+right']
+  - commands: ['move --workspace-in-direction up', 'focus --workspace-in-direction up']
+    bindings: ['alt+shift+ctrl+up']
+  - commands: ['move --workspace-in-direction down', 'focus --workspace-in-direction down']
+    bindings: ['alt+shift+ctrl+down']
+
+  # リサイズ（SUPER+- / SUPER+=、SHIFT 付きで高さ）。ALT 付きは小さく、CTRL 付きは大きく動く。
+  # キーは物理位置で決まり、JIS では oem_plus が ^ キー（Omarchy の code:21 と同じ位置）。
+  # Hyprland は境界線を動かすが、GlazeWM は常に - で縮み、^ で広がる。
+  - commands: ['resize --width -100px']
+    bindings: ['alt+oem_minus']
+  - commands: ['resize --width +100px']
+    bindings: ['alt+oem_plus']
+  - commands: ['resize --height -100px']
+    bindings: ['alt+shift+oem_minus']
+  - commands: ['resize --height +100px']
+    bindings: ['alt+shift+oem_plus']
+  - commands: ['resize --width -25px']
+    bindings: ['alt+cmd+oem_minus']
+  - commands: ['resize --width +25px']
+    bindings: ['alt+cmd+oem_plus']
+  - commands: ['resize --height -25px']
+    bindings: ['alt+cmd+shift+oem_minus']
+  - commands: ['resize --height +25px']
+    bindings: ['alt+cmd+shift+oem_plus']
+  - commands: ['resize --width -300px']
+    bindings: ['alt+ctrl+oem_minus']
+  - commands: ['resize --width +300px']
+    bindings: ['alt+ctrl+oem_plus']
+  - commands: ['resize --height -300px']
+    bindings: ['alt+ctrl+shift+oem_minus']
+  - commands: ['resize --height +300px']
+    bindings: ['alt+ctrl+shift+oem_plus']
+
+  # アプリ。起動済みなら前面に出すだけ。引数は空白で分割されるので、名前に空白のあるアプリは -b で指定する。
+  # ターミナル（SUPER+RETURN）/ ブラウザ（SUPER+SHIFT+RETURN・B）/ ファイル（SUPER+SHIFT+F）/
+  # エディタ（SUPER+SHIFT+N）/ 電卓（SUPER+SHIFT+Q）。
+  - commands: ['shell-exec open -a Wave']
+    bindings: ['alt+enter']
+  - commands: ['shell-exec open -a Safari']
+    bindings: ['alt+shift+enter', 'alt+shift+b']
+  - commands: ['shell-exec open -a Finder']
+    bindings: ['alt+shift+f']
+  - commands: ['shell-exec open -b com.microsoft.VSCode']
+    bindings: ['alt+shift+n']
+  - commands: ['shell-exec open -a Calculator']
+    bindings: ['alt+shift+q']
+
+  # ここから Omarchy にない GlazeWM 自体の操作。設定の再読み込みと、管理の一時停止/再開。
+  # 終了はメニューバーのアイコンから行う。
+  - commands: ['wm-reload-config']
+    bindings: ['alt+shift+r']
+  - commands: ['wm-toggle-pause']
+    bindings: ['alt+ctrl+shift+p']
